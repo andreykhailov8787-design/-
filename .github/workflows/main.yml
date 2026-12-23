@@ -23,16 +23,19 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Extract Android project
+        run: unzip -o yellow_wallet_android_fixed.zip -d .
 
       - name: Build APK
-        run: ./gradlew assembleDebug
+        working-directory: yellow_wallet_demo
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Android-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: yellow_wallet_demo/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
