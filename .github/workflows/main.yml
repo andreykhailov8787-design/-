@@ -28,7 +28,9 @@ jobs:
 
       - name: Extract Android project
         run: unzip -o yellow_wallet_android_fixed.zip -d .
-
+      - name: Enable AndroidX
+        working-directory: yellow_wallet_demo
+        run: echo "android.useAndroidX=true" >> gradle.properties
       - name: Build APK
         working-directory: yellow_wallet_demo
         run: gradle assembleDebug
